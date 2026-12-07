@@ -1,0 +1,40 @@
+# SHEMA Josue — personal profile website
+
+A one-page, phone-first profile site (shared via QR code at the IAHR Congress, Kigali).
+Plain HTML/CSS/JS — no build step. Hosted free on GitHub Pages.
+
+Live URL (after Pages is enabled): **https://shemajosue.github.io/personal_website/**
+
+## Files
+| Path | What it is |
+|---|---|
+| `index.html` | All page content (bio, project, documents, links) |
+| `css/style.css` | Theme (colours at the top in `:root`) |
+| `js/main.js` | Animations, copy/share buttons, document checks |
+| `assets/img/` | Photo, favicon |
+| `assets/shema-josue.vcf` | "Save contact" card (with photo) |
+| `assets/qr/qr-for-slides.png` | QR code for your slides (dark on white) |
+| `assets/qr/qr-for-slides-white.png` | QR code for dark slide backgrounds |
+| `assets/docs/` | Put your PDFs here |
+| `tools/make_assets.py` | Regenerates QR codes + vCard (`pip install segno`, then `python3 tools/make_assets.py .`) |
+
+## Adding the project report, CV and certificates
+Upload the files with exactly these names (GitHub → *Add file → Upload files*):
+
+- `assets/docs/nyakarera-mugali-project-report.pdf`
+- `assets/docs/shema-josue-cv.pdf`
+- `assets/docs/certificates/rywp-fellowship-certificate.pdf`
+
+Until a file is uploaded, its button automatically shows **"Available on request — email me"**,
+so the site never has a broken link. To add more certificates, copy one `<a class="doc">` block
+in the *Documents* section of `index.html`.
+
+## IWA ConnectPlus link
+`https://www.iwaconnectplus.org/my-profile` only opens the profile of *whoever is logged in*,
+so visitors would not see yours. Find your public profile URL (open your profile while logged out,
+or from the member directory), then replace the `href` of the element with `id="iwa-link"` in `index.html`.
+
+## Publishing (GitHub Pages)
+1. Merge this branch into `main`.
+2. Repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
+3. After ~1 minute the site is live at the URL above. Scan the QR code to test before the talk.

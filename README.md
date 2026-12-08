@@ -13,10 +13,11 @@ Live URL (after Pages is enabled): **https://shemajosue.github.io/personal_websi
 | `js/main.js` | Animations, copy/share buttons, document checks |
 | `assets/img/` | Photo, favicon |
 | `assets/shema-josue.vcf` | "Save contact" card (with photo) |
-| `assets/qr/qr-for-slides.png` | QR code for your slides (dark on white) |
+| `assets/qr/qr-slide-card.png` | Ready-made 16:9 slide with the QR code |
+| `assets/qr/qr-for-slides.png` | QR code alone (black on white) — opens https://shorturl.at/bMrZN |
 | `assets/qr/qr-for-slides-white.png` | QR code for dark slide backgrounds |
 | `assets/docs/` | Put your PDFs here |
-| `tools/make_assets.py` | Regenerates QR codes + vCard (`pip install segno`, then `python3 tools/make_assets.py .`) |
+| `tools/make_assets.py` | Regenerates QR codes + vCard (`pip install segno`, then `python3 tools/make_assets.py .`). Change `QR_URL` there to point the QR elsewhere. |
 
 ## Adding the project report, CV and certificates
 Upload the files with exactly these names (GitHub → *Add file → Upload files*):
@@ -37,4 +38,5 @@ or from the member directory), then replace the `href` of the element with `id="
 ## Publishing (GitHub Pages)
 1. Merge this branch into `main`.
 2. Repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
-3. After ~1 minute the site is live at the URL above. Scan the QR code to test before the talk.
+3. After ~1 minute the site is live at the URL above. Scan the QR code to test before the talk —
+   it opens the short link https://shorturl.at/bMrZN, which must redirect to the site.

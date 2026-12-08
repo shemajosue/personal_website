@@ -36,8 +36,6 @@ img { display: block; max-width: 100%; }
 
 /* ---------- masthead ---------- */
 .mast { padding-top: 0; padding-bottom: 110px; }
-.mark { display: block; width: 97px; height: 97px; }
-.mark svg { width: 100%; height: 100%; display: block; }
 .mast__body { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: start; padding-top: 14px; }
 
 .display {
@@ -132,7 +130,6 @@ img { display: block; max-width: 100%; }
   .row { grid-template-columns: 1fr; row-gap: 26px; }
   .rule { padding-top: 34px; padding-bottom: 80px; }
   .mast { padding-top: 20px; padding-bottom: 60px; }
-  .mark { width: 64px; height: 64px; }
   .mast__body { grid-template-columns: 1fr; gap: 34px; padding-top: 0; }
   .display { font-size: clamp(40px, 12.4vw, 80px); }
   .portrait { justify-self: start; width: 58%; }

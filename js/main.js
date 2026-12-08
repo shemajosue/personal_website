@@ -3,16 +3,6 @@
   document.getElementById('year').textContent = year;
   document.getElementById('yr').textContent = year;
 
-  /* Kigali local time in the portrait caption */
-  const clock = document.getElementById('clock');
-  const tick = () => {
-    clock.textContent = new Intl.DateTimeFormat('en-GB', {
-      hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Kigali',
-    }).format(new Date());
-  };
-  tick();
-  setInterval(tick, 20000);
-
   /* copy email */
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {

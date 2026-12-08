@@ -8,6 +8,7 @@ CF_URL = "https://personal-website-72a.pages.dev/"
 cf = segno.make(CF_URL, error='h')
 cf.save(f"{root}/assets/qr/qr-pages-dev.png", scale=40, border=4, dark="#000000")
 cf.save(f"{root}/assets/qr/qr-pages-dev-white.png", scale=40, border=4, dark="#ffffff", light="#000000")
+cf.save(f"{root}/assets/qr/qr-pages-dev-white-transparent.png", scale=40, border=4, dark="#ffffff", light=None)
 cf.save(f"{root}/assets/qr/qr-pages-dev.svg", scale=10, border=4, dark="#000000")
 qr = segno.make(QR_URL, error='h')
 qr.save(f"{root}/assets/qr/qr-site.svg", scale=10, border=2, dark="#000000")

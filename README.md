@@ -13,7 +13,8 @@ Live URL (after Pages is enabled): **https://shemajosue.github.io/personal_websi
 | `js/main.js` | Animations, copy/share buttons, document checks |
 | `assets/img/` | Photo, favicon |
 | `assets/shema-josue.vcf` | "Save contact" card (with photo) |
-| `assets/qr/qr-slide-card.png` | Ready-made 16:9 slide with the QR code |
+| `assets/qr/qr-slide-card.png` | Ready-made 16:9 slide with the QR code (short link) |
+| `assets/qr/qr-pages-dev.png` (+ `-white`, `.svg`, `qr-slide-card-pages-dev.png`) | QR codes that open https://personal-website-72a.pages.dev/ |
 | `assets/qr/qr-for-slides.png` | QR code alone (black on white) — opens https://shorturl.at/bMrZN |
 | `assets/qr/qr-for-slides-white.png` | QR code for dark slide backgrounds |
 | `assets/docs/` | Put your PDFs here |

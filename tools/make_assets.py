@@ -3,6 +3,12 @@ root = sys.argv[1]
 URL = "https://shemajosue.github.io/personal_website/"   # the site itself (used in the vCard)
 QR_URL = "https://shorturl.at/bMrZN"                    # what the QR codes open (short link to URL)
 # QR codes (high error correction so it survives projector glare)
+# Second QR code: the Cloudflare Pages address of the site
+CF_URL = "https://personal-website-72a.pages.dev/"
+cf = segno.make(CF_URL, error='h')
+cf.save(f"{root}/assets/qr/qr-pages-dev.png", scale=40, border=4, dark="#000000")
+cf.save(f"{root}/assets/qr/qr-pages-dev-white.png", scale=40, border=4, dark="#ffffff", light="#000000")
+cf.save(f"{root}/assets/qr/qr-pages-dev.svg", scale=10, border=4, dark="#000000")
 qr = segno.make(QR_URL, error='h')
 qr.save(f"{root}/assets/qr/qr-site.svg", scale=10, border=2, dark="#000000")
 qr.save(f"{root}/assets/qr/qr-for-slides.png", scale=40, border=4, dark="#000000")

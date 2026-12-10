@@ -24,6 +24,7 @@ lines = [
  "N:Josue;Shema;;;","FN:SHEMA Josue",
  "TITLE:Water Resources & Environmental Engineering Student",
  "ORG:University of Rwanda",
+ "TEL;TYPE=CELL,VOICE:+250 798 252 275",
  "EMAIL;TYPE=INTERNET,PREF:shemajosue250@gmail.com",
  "URL:"+URL,
  "URL;TYPE=LinkedIn:https://www.linkedin.com/in/shema-josue-4713633a1",

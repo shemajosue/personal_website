@@ -14,25 +14,26 @@
     });
   });
 
-  /* documents not uploaded yet become "on request" email links */
+  /* Document links open a request email by default (in the HTML).
+     Once the file is uploaded, switch the link to open the file instead. */
   if (!location.protocol.startsWith('http')) return;
   const seen = new Map();
-  const exists = (url) => {
+  const isUploaded = (url) => {
     if (!seen.has(url)) {
       seen.set(url, fetch(url, { method: 'HEAD', cache: 'no-store' })
+        // a missing file can come back as an HTML page, so check the type too
         .then((r) => r.ok && !(r.headers.get('content-type') || '').includes('text/html'))
-        .catch(() => true));
+        .catch(() => false));
     }
     return seen.get(url);
   };
-  document.querySelectorAll('[data-doc]').forEach(async (el) => {
-    if (await exists(el.getAttribute('href'))) return;
-    const name = el.querySelector('.i-t')?.textContent || 'Project report — Nyakarera Mugali GWSS';
-    el.classList.add('is-pending');
-    el.removeAttribute('target');
-    el.href = `mailto:shemajosue250@gmail.com?subject=${encodeURIComponent('Request: ' + name)}`;
-    if (el.dataset.pending) el.textContent = el.dataset.pending;
+  document.querySelectorAll('[data-file]').forEach(async (el) => {
+    if (!(await isUploaded(el.dataset.file))) return;
+    el.href = el.dataset.file;
+    el.target = '_blank';
+    el.rel = 'noopener';
+    if (el.dataset.fileLabel) el.textContent = el.dataset.fileLabel;
     const s = el.querySelector('.i-s');
-    if (s) s.textContent = 'On request ✉';
+    if (s) s.textContent = 'PDF ↗';
   });
 })();

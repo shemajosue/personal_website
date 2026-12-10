@@ -1,16 +1,18 @@
 # SHEMA Josue — personal profile website
 
 A one-page, phone-first profile site (shared via QR code at the IAHR Congress, Kigali).
-Plain HTML/CSS/JS — no build step. Hosted free on GitHub Pages.
+Plain HTML/CSS/JS — no build step. Hosted on Cloudflare Pages.
 
-Live URL (after Pages is enabled): **https://shemajosue.github.io/personal_website/**
+Live URL: **https://personal-website-72a.pages.dev/**
 
 ## Files
 | Path | What it is |
 |---|---|
 | `index.html` | All page content (bio, project, documents, links) |
 | `css/style.css` | Theme (colours at the top in `:root`) |
-| `js/main.js` | Animations, copy/share buttons, document checks |
+| `js/main.js` | Copy-email button, document checks |
+| `404.html` | Page shown for a missing page or document |
+| `_headers`, `robots.txt`, `sitemap.xml` | Cloudflare headers and search-engine files |
 | `assets/img/` | Photo, favicon |
 | `assets/shema-josue.vcf` | "Save contact" card (with photo) |
 | `assets/qr/qr-slide-card.png` | Ready-made 16:9 slide with the QR code (short link) |
@@ -36,8 +38,7 @@ in the *Documents* section of `index.html`.
 so visitors would not see yours. Find your public profile URL (open your profile while logged out,
 or from the member directory), then replace the `href` of the element with `id="iwa-link"` in `index.html`.
 
-## Publishing (GitHub Pages)
-1. Merge this branch into `main`.
-2. Repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
-3. After ~1 minute the site is live at the URL above. Scan the QR code to test before the talk —
-   it opens the short link https://shorturl.at/bMrZN, which must redirect to the site.
+## Publishing
+Cloudflare Pages redeploys automatically after each push to the branch it is connected to.
+If you ever change the address, update it in `index.html` (canonical, `og:` tags and the JSON-LD block),
+`robots.txt`, `sitemap.xml` and `URL` in `tools/make_assets.py`, then rerun that script.

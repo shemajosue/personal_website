@@ -48,6 +48,7 @@ img { display: block; max-width: 100%; }
 .display--md { font-size: clamp(40px, 5vw, 76px); margin-bottom: 40px; }
 
 .portrait { margin: 0; justify-self: end; width: clamp(170px, 19vw, 300px); }
+.portrait picture { display: block; }
 .portrait img { width: 100%; height: auto; filter: grayscale(1) contrast(1.08); transition: filter .5s; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; }
 .portrait:hover img { filter: none; }
 .portrait figcaption, .profile figcaption { margin-top: 10px; font-size: 12px; color: var(--dim); }

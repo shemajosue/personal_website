@@ -1,7 +1,5 @@
 (() => {
-  const year = new Date().getFullYear();
-  document.getElementById('year').textContent = year;
-  document.getElementById('yr').textContent = year;
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
   /* copy email */
   document.querySelectorAll('[data-copy]').forEach((btn) => {
@@ -21,7 +19,9 @@
   const seen = new Map();
   const exists = (url) => {
     if (!seen.has(url)) {
-      seen.set(url, fetch(url, { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok).catch(() => true));
+      seen.set(url, fetch(url, { method: 'HEAD', cache: 'no-store' })
+        .then((r) => r.ok && !(r.headers.get('content-type') || '').includes('text/html'))
+        .catch(() => true));
     }
     return seen.get(url);
   };

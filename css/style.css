@@ -124,7 +124,6 @@ img { display: block; max-width: 100%; }
 .foot p { margin: 0; }
 .foot a { text-decoration: none; }
 
-.bar { display: none; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 820px) {
@@ -144,17 +143,6 @@ img { display: block; max-width: 100%; }
   .profile { overflow-x: auto; margin-right: calc(var(--pad) * -1); padding-bottom: 6px; }
   .doc-row { grid-template-columns: 3.4em 1fr; }
   .i-s { display: none; }
-  body { padding-bottom: 58px; }
-  .bar {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: #fff; padding-bottom: env(safe-area-inset-bottom);
-  }
-  .bar a {
-    color: #000; text-decoration: none; text-align: center; padding: 16px 0 15px;
-    font: 400 20px/1 var(--display); text-transform: uppercase; letter-spacing: .02em;
-  }
-  .bar a + a { border-left: 1px solid #000; }
 }
 
 @media (prefers-reduced-motion: reduce) {
